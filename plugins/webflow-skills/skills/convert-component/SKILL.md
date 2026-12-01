@@ -806,7 +806,7 @@ The component can remain as-is. The styled-components decorator in globals.ts wi
 - [ ] Install @webflow/styled-components-utils
 - [ ] Create globals.ts with decorator
 - [ ] Update webflow.json to reference globals
-- [ ] Deploy with `npx webflow library share`
+- [ ] Deploy with `npx webflow devlink import`
 ```
 
 ## Guidelines

@@ -75,9 +75,9 @@ Set up a new Webflow Code Components project from scratch.
 ### Phase 5: Verify Setup
 
 9. **Verify bundle compiles**:
-   - Run `npx webflow library bundle --public-path http://localhost:4000/` to catch build errors locally
+   - Run `npx webflow devlink bundle --public-path http://localhost:4000/` to catch build errors locally
    - This verifies your components, imports, and configuration are correct
-   - Full testing in the Webflow Designer requires deploying with `npx webflow library share`
+   - Full testing in the Webflow Designer requires deploying with `npx webflow devlink import`
 
 10. **Provide next steps**:
     - How to create more components
@@ -116,7 +116,7 @@ Then create your component files (.tsx, .webflow.tsx, .module.css). See Example 
 
 Deploy with:
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 ## Validation
@@ -127,7 +127,7 @@ After setup, verify the project is correctly configured:
 |-------|---------------|
 | `webflow.json` exists in project root | `cat webflow.json` |
 | Dependencies installed | `npm list @webflow/webflow-cli` |
-| Bundle compiles without errors | `npx webflow library bundle --public-path http://localhost:4000/` |
+| Bundle compiles without errors | `npx webflow devlink bundle --public-path http://localhost:4000/` |
 | At least one component found | Check bundle output for "Found N component(s)" |
 
 ## Guidelines
@@ -167,5 +167,5 @@ project/
 1. **Create component**: Use [component-scaffold](../component-scaffold/SKILL.md) skill
 2. **Develop locally**: Run React project to iterate (e.g., `npm run dev`)
 3. **Validate**: Use [pre-deploy-check](../pre-deploy-check/SKILL.md) skill
-4. **Deploy**: Use [deploy-guide](../deploy-guide/SKILL.md) skill or run `npx webflow library share`
+4. **Deploy**: Use [deploy-guide](../deploy-guide/SKILL.md) skill or run `npx webflow devlink import`
 5. **Test in Webflow**: Add component to page in Designer

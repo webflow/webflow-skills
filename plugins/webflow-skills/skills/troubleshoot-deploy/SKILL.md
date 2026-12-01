@@ -14,7 +14,7 @@ Debug and fix deployment issues for Webflow Code Components.
 ## When to Use This Skill
 
 **Use when:**
-- `webflow library share` failed with an error
+- `webflow devlink import` failed with an error
 - Components deployed but aren't working correctly
 - User shares an error message from deployment
 - Bundle or compilation errors occurred
@@ -30,8 +30,8 @@ Debug and fix deployment issues for Webflow Code Components.
 
 1. **Get error details**:
    - Ask for exact error message
-   - Request output from `npx webflow library share`
-   - Check if `npx webflow library log` has additional info
+   - Request output from `npx webflow devlink import`
+   - Check if `npx webflow log` has additional info
 
 2. **Understand context**:
    - First deploy or update?
@@ -92,8 +92,8 @@ For detailed solutions to each error, see [references/ERROR_CATALOG.md](referenc
 **Authentication:**
 ```bash
 # Regenerate token, then:
-export WEBFLOW_WORKSPACE_API_TOKEN=your-new-token
-npx webflow library share
+export WEBFLOW_API_TOKEN=your-new-token
+npx webflow devlink import
 ```
 
 **Missing Dependencies:**
@@ -117,10 +117,10 @@ import "./Component.module.css";
 
 ```bash
 # Check recent deploy logs
-npx webflow library log
+npx webflow log
 
 # Verbose deploy output (shows detailed errors)
-npx webflow library share --verbose
+npx webflow devlink import --verbose
 
 # Type check without deploying
 npx tsc --noEmit
@@ -132,9 +132,9 @@ The issue is resolved when all of the following are true:
 
 | Success Criteria | How to Verify |
 |-----------------|---------------|
-| Deploy completes without errors | `npx webflow library share` exits cleanly |
+| Deploy completes without errors | `npx webflow devlink import` exits cleanly |
 | Components appear in Designer | Open Add panel in Designer and find your library |
-| Import logs confirm success | `npx webflow library log` shows successful import |
+| Import logs confirm success | `npx webflow log` shows successful import |
 
 ## Guidelines
 
@@ -150,8 +150,8 @@ The issue is resolved when all of the following are true:
 
 If none of the solutions work, gather this data before escalating:
 
-1. **Deploy logs**: `npx webflow library log`
-2. **Verbose output**: `npx webflow library share --verbose`
+1. **Deploy logs**: `npx webflow log`
+2. **Verbose output**: `npx webflow devlink import --verbose`
 3. **Node.js version**: `node -v`
 4. **Package versions**: `npm list @webflow/webflow-cli @webflow/data-types @webflow/react`
 5. **Configuration**: Contents of `webflow.json`

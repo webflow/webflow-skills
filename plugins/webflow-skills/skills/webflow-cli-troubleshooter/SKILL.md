@@ -94,7 +94,7 @@ Build is failing but I don't know why
 ```
 🔍 Running Build with Diagnostics
 
-Executing: webflow library bundle --verbose
+Executing: webflow devlink bundle --verbose
 
 Output:
 [verbose] Loading webflow.json
@@ -131,7 +131,7 @@ Bundle is failing with webpack errors
 ```
 🔍 Checking Bundle Configuration
 
-Executing: webflow library bundle --debug-bundler
+Executing: webflow devlink bundle --debug-bundler
 
 Output:
 [debug-bundler] Final bundler configuration:
@@ -160,7 +160,7 @@ Executing: npm install styled-components
 ✓ Dependency installed
 
 Retrying bundle...
-Executing: webflow library bundle
+Executing: webflow devlink bundle
 
 ✓ Bundle created successfully
 
@@ -181,14 +181,14 @@ webflow -V
 **Command Help:**
 ```bash
 webflow --help                    # General help
-webflow library --help            # Library commands help
-webflow library bundle --help     # Specific command help
+webflow devlink --help            # Devlink commands help
+webflow devlink bundle --help     # Specific command help
 ```
 
 **Verbose Output:**
 ```bash
 # Add --verbose to any command for detailed debugging
-webflow library bundle --verbose
+webflow devlink bundle --verbose
 webflow cloud deploy --verbose
 webflow extension bundle --verbose
 ```
@@ -196,7 +196,7 @@ webflow extension bundle --verbose
 **Debug Bundler:**
 ```bash
 # Show final bundler configuration
-webflow library bundle --debug-bundler
+webflow devlink bundle --debug-bundler
 webflow extension bundle --debug-bundler
 ```
 
@@ -272,7 +272,7 @@ Follow browser prompts to authenticate
 ❌ Build Failed
 
 Run with diagnostics:
-webflow library bundle --verbose --debug-bundler
+webflow devlink bundle --verbose --debug-bundler
 
 This shows:
 - Detailed build steps
