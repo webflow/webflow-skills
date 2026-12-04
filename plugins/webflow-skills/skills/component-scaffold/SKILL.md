@@ -220,7 +220,7 @@ export default declareComponent([ComponentName], {
     - Implement component logic
     - Add styling
     - Test locally by running the React project (e.g., `npm run dev`)
-    - Deploy to Webflow with `npx webflow library share`
+    - Deploy to Webflow with `npx webflow devlink import`
 
 14. **Shadow DOM awareness**:
 ```
@@ -290,7 +290,7 @@ Created:
 💡 Next Steps:
 1. Review and customize the generated code
 2. Test locally by running your React project (e.g., `npm run dev`)
-3. Deploy to Webflow: `npx webflow library share`
+3. Deploy to Webflow: `npx webflow devlink import`
 
 ⚠️ Remember: Don't rename .webflow.tsx files after deployment!
 ```

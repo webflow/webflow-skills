@@ -1,6 +1,6 @@
 ---
 name: webflow-code-component:pre-deploy-check
-description: Pre-deployment validation for Webflow Code Components. Checks bundle size, dependencies, prop configurations, SSR compatibility, styling setup, and common issues before running webflow library share.
+description: Pre-deployment validation for Webflow Code Components. Checks bundle size, dependencies, prop configurations, SSR compatibility, styling setup, and common issues before running webflow devlink import.
 compatibility: Node.js 18+, React 18+, TypeScript, @webflow/webflow-cli
 metadata:
   author: webflow
@@ -15,7 +15,7 @@ Validate code components before deployment to catch issues early.
 
 **Use when:**
 - User is about to deploy and wants to check for issues first
-- Proactively before running `webflow library share`
+- Proactively before running `webflow devlink import`
 - User asks to validate, check, or verify their components
 - After making significant changes to components
 
@@ -107,7 +107,7 @@ Validate code components before deployment to catch issues early.
     - If over limit, flag as error and suggest optimization
 
 12. **Run local bundle test** (optional, suggest to user):
-    - Suggest running `npx webflow library bundle --public-path http://localhost:4000/` to test bundling before sharing
+    - Suggest running `npx webflow devlink bundle --public-path http://localhost:4000/` to test bundling before sharing
     - If bundling issues occur, suggest `--debug-bundler` flag to inspect the final webpack config
 
 ### Phase 4: Detect Framework-Specific Setup
@@ -310,8 +310,8 @@ You can deploy, but consider fixing these issues:
 
 ---
 
-💡 To deploy: `npx webflow library share`
-💡 To test locally first: `npx webflow library bundle --public-path http://localhost:4000/`
+💡 To deploy: `npx webflow devlink import`
+💡 To test locally first: `npx webflow devlink bundle --public-path http://localhost:4000/`
 ```
 
 ---
@@ -420,7 +420,7 @@ instead of the Shadow DOM, and your components will appear unstyled.
   → Blocked properties: entry, output, target
 
 💡 Use `--debug-bundler` flag to inspect the final merged webpack config:
-   npx webflow library bundle --debug-bundler
+   npx webflow devlink bundle --debug-bundler
 ```
 
 ---

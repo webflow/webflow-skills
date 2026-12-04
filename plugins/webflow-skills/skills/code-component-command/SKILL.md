@@ -1,6 +1,6 @@
 ---
 name: webflow-cli:code-component
-description: Create and deploy reusable React components for Webflow Designer. Configure existing React projects with webflow.json, build and bundle code, validate output, and deploy to workspace using library share. Use when building custom components for designers.
+description: Create and deploy reusable React components for Webflow Designer. Configure existing React projects with webflow.json, build and bundle code, validate output, and deploy to workspace using devlink import. Use when building custom components for designers.
 ---
 
 # Code Component
@@ -14,7 +14,7 @@ Create, build, and deploy React components to Webflow Designer with comprehensiv
 - Use Read tool to examine generated files (never modify)
 - Use Glob tool to discover project files
 - Verify CLI installation: `webflow --version`
-- Check authentication: On first `webflow library share`, workspace authentication happens automatically
+- Check authentication: On first `webflow devlink import`, workspace authentication happens automatically
 - DO NOT use Webflow MCP tools for CLI workflows
 - All CLI commands require proper descriptions (not context parameters)
 
@@ -49,7 +49,7 @@ Create, build, and deploy React components to Webflow Designer with comprehensiv
 ### Phase 3: Build & Bundle Validation
 9. **Run build**: Execute user's build command (e.g., `npm run build`, `yarn build`)
 10. **Validate build output**: Check for build errors or warnings
-11. **Run bundle command**: Execute `webflow library bundle` for local validation
+11. **Run bundle command**: Execute `webflow devlink bundle` for local validation
 12. **Analyze bundle**:
     - Bundle size (should be < 2MB)
     - Dependencies included
@@ -69,16 +69,16 @@ Create, build, and deploy React components to Webflow Designer with comprehensiv
 17. **Confirm workspace**: Explain browser will open for workspace selection (first time only)
 
 ### Phase 5: Deployment & Verification
-18. **Execute share command**: Run `webflow library share`
+18. **Execute share command**: Run `webflow devlink import`
 19. **Monitor deployment**: Show CLI output and progress
 20. **Handle workspace auth**: If first time, guide user through browser authentication
 21. **Verify deployment success**: Confirm library appears in workspace
-22. **Show .env updates**: Explain WEBFLOW_WORKSPACE_ID and WEBFLOW_WORKSPACE_API_TOKEN added
+22. **Show .env updates**: Explain WEBFLOW_WORKSPACE_ID and WEBFLOW_API_TOKEN added
 23. **Provide next steps**:
     - How to use components in Designer
     - How to update components
     - Testing recommendations
-    - Using `webflow library log` for debugging
+    - Using `webflow log` for debugging
 
 ## Examples
 
@@ -166,7 +166,7 @@ Output:
 ✓ Components built to dist/
 
 Creating bundle for validation...
-Executing: webflow library bundle
+Executing: webflow devlink bundle
 
 Output:
 ✓ Analyzing 3 components
@@ -197,7 +197,7 @@ Workspace Authentication:
 3. Grant access to deploy components
 4. CLI will create .env with credentials:
    - WEBFLOW_WORKSPACE_ID
-   - WEBFLOW_WORKSPACE_API_TOKEN
+   - WEBFLOW_API_TOKEN
 
 Validation Status: ✅ Ready to deploy
 - Bundle size: ✓ 287 KB (< 2MB limit)
@@ -214,7 +214,7 @@ Validation Status: ✅ Ready to deploy
 ```
 🚀 Deploying Library
 
-Executing: webflow library share
+Executing: webflow devlink import
 
 Output:
 ✓ Bundling library (287 KB)
@@ -238,7 +238,7 @@ Status: Active
 📁 Environment Updated:
 Created .env file with:
 - WEBFLOW_WORKSPACE_ID=workspace_abc123
-- WEBFLOW_WORKSPACE_API_TOKEN=************
+- WEBFLOW_API_TOKEN=************
 
 ⚠️ Important: Add .env to your .gitignore file!
 
@@ -251,13 +251,13 @@ Created .env file with:
 💡 To update components:
 1. Make changes to your component files
 2. Run: npm run build
-3. Run: webflow library share
+3. Run: webflow devlink import
    (No re-authentication needed - uses .env credentials)
 
 🔍 For debugging:
-- View logs: webflow library log
-- Bundle locally: webflow library bundle
-- Check bundle size: webflow library bundle --verbose
+- View logs: webflow log
+- Bundle locally: webflow devlink bundle
+- Check bundle size: webflow devlink bundle --verbose
 
 Component Library URL: https://webflow.com/dashboard/workspaces/acme-corp/components
 ```
@@ -299,7 +299,7 @@ Executing: npm run build
 ✓ Build complete
 
 Bundling for validation...
-Executing: webflow library bundle
+Executing: webflow devlink bundle
 
 📦 Bundle Analysis:
 - Size: 312 KB (✓ within 2MB limit)
@@ -332,7 +332,7 @@ No re-authentication needed - using existing workspace credentials.
 ```
 🚀 Updating Library
 
-Executing: webflow library share
+Executing: webflow devlink import
 
 Output:
 ✓ Bundling library (312 KB)
@@ -384,7 +384,7 @@ Executing: npm run build
 ✓ Build complete
 
 Creating local bundle...
-Executing: webflow library bundle
+Executing: webflow devlink bundle
 
 Output:
 ✓ Analyzing components
@@ -415,7 +415,7 @@ Output Directory: ./dist/
 Validation: ✅ All checks passed
 
 💡 Bundle is valid and ready to share!
-   Run: webflow library share (when ready to deploy)
+   Run: webflow devlink import (when ready to deploy)
 ```
 
 ### Example 4: Bundle Too Large
@@ -432,7 +432,7 @@ Share my components library
 Executing: npm run build
 ✓ Build complete
 
-Executing: webflow library bundle
+Executing: webflow devlink bundle
 
 Output:
 ✓ Analyzing components
@@ -504,12 +504,12 @@ For automated deployments, use non-interactive mode with API tokens.
    - Copy token securely
 
 2. **Add to CI/CD Secrets**
-   - Add as environment variable: WORKSPACE_API_TOKEN
+   - Add as environment variable: WEBFLOW_API_TOKEN
    - Never commit tokens to version control
 
 3. **Deployment Command**
    ```bash
-   webflow library share --api-token $WORKSPACE_API_TOKEN --no-input
+   webflow devlink import --api-token $WEBFLOW_API_TOKEN --no-input
    ```
 
 ### Example: GitHub Actions
@@ -542,24 +542,24 @@ jobs:
 
       - name: Deploy to Webflow
         run: |
-          webflow library share \
-            --api-token ${{ secrets.WORKSPACE_API_TOKEN }} \
+          webflow devlink import \
+            --api-token ${{ secrets.WEBFLOW_API_TOKEN }} \
             --no-input \
             --force
         env:
-          WORKSPACE_API_TOKEN: ${{ secrets.WORKSPACE_API_TOKEN }}
+          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
 ```
 
 ### Multiple Workspaces:
 
 ```bash
 # Deploy to workspace 1
-webflow library share \
+webflow devlink import \
   --api-token $WORKSPACE_1_TOKEN \
   --no-input
 
 # Deploy to workspace 2
-webflow library share \
+webflow devlink import \
   --api-token $WORKSPACE_2_TOKEN \
   --no-input
 ```
@@ -603,10 +603,10 @@ ls src/
 ```
 
 **Authentication Note:**
-Unlike site authentication, workspace authentication for Code Components happens automatically on first `webflow library share`. The CLI will:
+Unlike site authentication, workspace authentication for Code Components happens automatically on first `webflow devlink import`. The CLI will:
 1. Open browser for authentication
 2. Let user select workspace
-3. Create .env with WEBFLOW_WORKSPACE_ID and WEBFLOW_WORKSPACE_API_TOKEN
+3. Create .env with WEBFLOW_WORKSPACE_ID and WEBFLOW_API_TOKEN
 
 ### Phase 2: Project Configuration
 
@@ -654,10 +654,10 @@ echo $?  # 0 = success, non-zero = failure
 **Bundle Command:**
 ```bash
 # Bundle locally (optional - for testing/validation)
-webflow library bundle
+webflow devlink bundle
 
 # Bundle output: ./dist/ (default)
-# Can override: webflow library bundle --output-path ./build
+# Can override: webflow devlink bundle --output-path ./build
 ```
 
 **Bundle Options:**
@@ -717,16 +717,16 @@ Explain clearly:
 **Share Command:**
 ```bash
 # Standard share (interactive)
-webflow library share
+webflow devlink import
 
 # Non-interactive (for CI/CD)
-webflow library share --api-token <TOKEN> --no-input
+webflow devlink import --api-token <TOKEN> --no-input
 
 # Force share (ignore warnings)
-webflow library share --force
+webflow devlink import --force
 
 # Development mode
-webflow library share --dev
+webflow devlink import --dev
 ```
 
 **Share Options:**
@@ -748,7 +748,7 @@ webflow library share --dev
 After first successful share:
 ```
 WEBFLOW_WORKSPACE_ID=your-workspace-id
-WEBFLOW_WORKSPACE_API_TOKEN=your-api-token
+WEBFLOW_API_TOKEN=your-api-token
 ```
 
 ⚠️ **Critical**: Always add .env to .gitignore!
@@ -764,7 +764,7 @@ WEBFLOW_WORKSPACE_API_TOKEN=your-api-token
 **Log Command:**
 ```bash
 # Show latest log file location
-webflow library log
+webflow log
 
 # Example output:
 # Latest log: /Users/user/.webflow/logs/library-2024-01-20-15-30-45.log
@@ -852,7 +852,7 @@ Common Fixes:
 - Syntax errors: Check React component syntax
 
 Show build output for details.
-Need help? Run: webflow library log
+Need help? Run: webflow log
 ```
 
 **Bundle Failures:**
@@ -867,7 +867,7 @@ Common Causes:
 - Dependency conflicts
 - File path issues
 
-View detailed logs: webflow library log
+View detailed logs: webflow log
 
 Possible solutions:
 1. Check component file syntax
@@ -891,7 +891,7 @@ Possible Causes:
 Solutions:
 1. Check internet connection
 2. Re-authenticate: Remove .env and run share again
-3. Fix bundle issues: Run webflow library bundle first
+3. Fix bundle issues: Run webflow devlink bundle first
 4. Verify workspace access in Webflow dashboard
 
 Retry share? (yes/no)
@@ -1000,13 +1000,13 @@ Always show:
 - Keep dependencies minimal
 - Avoid large libraries (lodash, moment)
 - Use tree-shakeable packages
-- Check bundle impact: `webflow library bundle --verbose`
+- Check bundle impact: `webflow devlink bundle --verbose`
 - Peer dependencies for React (not bundled)
 
 **Updates and Versioning:**
 - Build before sharing
-- Test bundle locally: `webflow library bundle`
-- Share to update: `webflow library share`
+- Test bundle locally: `webflow devlink bundle`
+- Share to update: `webflow devlink import`
 - No version numbers needed (always "latest")
 - Test in Designer after deployment
 
@@ -1031,30 +1031,30 @@ Always show:
 2. Add webflow.json with library configuration
 3. Name component files (e.g., .webflow.tsx)
 4. Build: `npm run build`
-5. Test bundle: `webflow library bundle`
-6. Share: `webflow library share` (authenticates first time)
+5. Test bundle: `webflow devlink bundle`
+6. Share: `webflow devlink import` (authenticates first time)
 
 **Making Updates:**
 1. Edit component source files
 2. Build: `npm run build`
-3. Share: `webflow library share` (uses saved credentials)
+3. Share: `webflow devlink import` (uses saved credentials)
 4. Refresh Designer to see changes
 
 **Testing:**
-1. Bundle locally: `webflow library bundle`
+1. Bundle locally: `webflow devlink bundle`
 2. Check bundle size and validation
 3. Fix any issues
-4. Share when ready: `webflow library share`
+4. Share when ready: `webflow devlink import`
 5. Open Webflow Designer
 6. Add components to page
 7. Test functionality
 
 **Debugging:**
-1. View logs: `webflow library log`
-2. Bundle with verbose: `webflow library bundle --verbose`
+1. View logs: `webflow log`
+2. Bundle with verbose: `webflow devlink bundle --verbose`
 3. Check configuration: cat webflow.json
 4. Verify build: npm run build
-5. Test in development mode: `webflow library share --dev`
+5. Test in development mode: `webflow devlink import --dev`
 
 ### CLI Command Reference
 
@@ -1070,49 +1070,49 @@ webflow --version
 **Library Commands:**
 ```bash
 # Bundle locally (testing/validation)
-webflow library bundle [options]
+webflow devlink bundle [options]
 
 # Share to workspace (bundle + deploy)
-webflow library share [options]
+webflow devlink import [options]
 
 # View latest log file
-webflow library log
+webflow log
 ```
 
 **Bundle Options:**
 ```bash
 # Custom output path
-webflow library bundle --output-path ./build
+webflow devlink bundle --output-path ./build
 
 # Force bundling (ignore warnings)
-webflow library bundle --force
+webflow devlink bundle --force
 
 # Development mode
-webflow library bundle --dev
+webflow devlink bundle --dev
 
 # Show bundler config
-webflow library bundle --debug-bundler
+webflow devlink bundle --debug-bundler
 
 # Verbose output
-webflow library bundle --verbose
+webflow devlink bundle --verbose
 ```
 
 **Share Options:**
 ```bash
 # Standard interactive share
-webflow library share
+webflow devlink import
 
 # Non-interactive (CI/CD)
-webflow library share --no-input --api-token <TOKEN>
+webflow devlink import --no-input --api-token <TOKEN>
 
 # Force share (ignore warnings)
-webflow library share --force
+webflow devlink import --force
 
 # Development mode
-webflow library share --dev
+webflow devlink import --dev
 
 # Custom manifest location
-webflow library share --manifest ./config/webflow.json
+webflow devlink import --manifest ./config/webflow.json
 ```
 
 **Global Options:**
@@ -1122,8 +1122,8 @@ webflow --version
 
 # Show help
 webflow --help
-webflow library --help
-webflow library share --help
+webflow devlink --help
+webflow devlink import --help
 ```
 
 ## Quick Reference
@@ -1131,15 +1131,15 @@ webflow library share --help
 **Workflow:** configure webflow.json → build → bundle → share
 
 **Key Commands:**
-- `webflow library bundle` - Bundle locally for testing
-- `webflow library share` - Bundle and deploy to workspace
-- `webflow library log` - View debug logs
+- `webflow devlink bundle` - Bundle locally for testing
+- `webflow devlink import` - Bundle and deploy to workspace
+- `webflow log` - View debug logs
 
 **Configuration:** webflow.json with library section
 
-**Authentication:** Automatic on first `webflow library share` (opens browser)
+**Authentication:** Automatic on first `webflow devlink import` (opens browser)
 
-**Environment:** WEBFLOW_WORKSPACE_ID and WEBFLOW_WORKSPACE_API_TOKEN in .env
+**Environment:** WEBFLOW_WORKSPACE_ID and WEBFLOW_API_TOKEN in .env
 
 **Verification:** Always check `webflow --version` first
 
