@@ -13,6 +13,7 @@ Comprehensive audit of a Webflow site's structure, content health, and quality w
 - Use Webflow MCP's `data_sites_tool` with action `list_sites` for listing available sites
 - Use Webflow MCP's `data_sites_tool` with action `get_site` for detailed site information
 - Use Webflow MCP's `data_pages_tool` with action `list_pages` for retrieving all pages
+- Use Webflow MCP's `data_pages_tool` with action `list_pages_metadata` for SEO and Open Graph metadata across pages (up to 100 pages per call)
 - Use Webflow MCP's `data_cms_tool` with action `get_collection_list` for listing CMS collections
 - Use Webflow MCP's `data_cms_tool` with action `get_collection_details` for detailed collection schemas
 - Use Webflow MCP's `data_cms_tool` with action `list_collection_items` for counting items
@@ -46,7 +47,7 @@ Comprehensive audit of a Webflow site's structure, content health, and quality w
    - Draft pages
 6. **Analyze page structure**:
    - Count pages by type
-   - Identify pages missing SEO metadata
+   - Identify pages missing SEO metadata: read `seo` and `openGraph` with `data_pages_tool` action `list_pages_metadata` (page with `limit` and `offset`), not `get_page_metadata` for each page
    - Detect orphaned pages (no navigation links)
    - Check for duplicate slugs
 

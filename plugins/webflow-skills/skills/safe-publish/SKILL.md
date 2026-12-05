@@ -13,6 +13,7 @@ Publish a Webflow site with comprehensive preview, validation, and explicit conf
 - Use Webflow MCP's `data_sites_tool` with action `list_sites` for listing available sites
 - Use Webflow MCP's `data_sites_tool` with action `get_site` for detailed site information
 - Use Webflow MCP's `data_pages_tool` with action `list_pages` for retrieving all pages
+- Use Webflow MCP's `data_pages_tool` with action `list_pages_metadata` for SEO and Open Graph metadata across pages (up to 100 pages per call)
 - Use Webflow MCP's `data_cms_tool` with action `get_collection_list` for listing CMS collections
 - Use Webflow MCP's `data_cms_tool` with action `list_collection_items` for checking draft items
 - Use Webflow MCP's `data_sites_tool` with action `publish_site` for publishing the site
@@ -47,7 +48,7 @@ Publish a Webflow site with comprehensive preview, validation, and explicit conf
    - Count items modified since last publish
 8. **Detect issues**:
    - Draft items that won't be published unless explicitly included
-   - Pages missing SEO metadata
+   - Pages missing SEO metadata: read `seo` and `openGraph` with `data_pages_tool` action `list_pages_metadata`, not `get_page_metadata` for each page
    - Broken references (if detectable)
 
 ### Phase 3: Pre-Publish Validation & Preview
