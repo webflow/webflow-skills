@@ -61,17 +61,17 @@ Error: Authentication failed. Please check your API token.
 
 Option A - Environment variable:
 ```bash
-export WEBFLOW_WORKSPACE_API_TOKEN=your-new-token
+export WEBFLOW_API_TOKEN=your-new-token
 ```
 
 Option B - .env file:
 ```
-WEBFLOW_WORKSPACE_API_TOKEN=your-new-token
+WEBFLOW_API_TOKEN=your-new-token
 ```
 
 **Step 3: Retry Deploy**
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 **Verification:**
@@ -138,7 +138,7 @@ npm install --save-dev @webflow/webflow-cli @webflow/data-types @webflow/react
 
 **Then retry:**
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 ```
 
@@ -323,7 +323,7 @@ npx depcheck
 
 **Check 1: Build errors**
 ```bash
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 Look for any errors in output.
 
@@ -601,7 +601,7 @@ Error: 429 Too Many Requests
 ```
 
 **Causes:**
-1. Too many consecutive `library share` calls
+1. Too many consecutive `devlink import` calls
 2. Automated scripts hitting the API too frequently
 
 **Solution:**
@@ -611,7 +611,7 @@ Error: 429 Too Many Requests
 **Step 1: Wait and retry**
 Wait 60 seconds before retrying:
 ```bash
-sleep 60 && npx webflow library share
+sleep 60 && npx webflow devlink import
 ```
 
 **Step 2: For CI/CD pipelines**
@@ -655,7 +655,7 @@ Visit the Webflow status page for any ongoing outages.
 
 **Step 4: Retry with verbose output**
 ```bash
-npx webflow library share --verbose
+npx webflow devlink import --verbose
 ```
 ```
 
@@ -680,12 +680,12 @@ FATAL ERROR: CALL_AND_RETRY_LAST Allocation failed - JavaScript heap out of memo
 
 **Step 1: Increase Node.js memory**
 ```bash
-NODE_OPTIONS="--max-old-space-size=4096" npx webflow library share
+NODE_OPTIONS="--max-old-space-size=4096" npx webflow devlink import
 ```
 
 **Step 2: Reduce bundle size**
 If the problem persists, your bundle may be too large:
-- Check bundle size: `npx webflow library bundle --public-path http://localhost:4000/`
+- Check bundle size: `npx webflow devlink bundle --public-path http://localhost:4000/`
 - Remove unused dependencies: `npx depcheck`
 - Tree-shake imports (use specific imports instead of barrel imports)
 
@@ -727,7 +727,7 @@ Common patterns:
 
 **Step 3: Verify**
 ```bash
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 Confirm the warning is gone.
 ```
@@ -742,10 +742,10 @@ If none of the solutions above resolve your issue, gather the following informat
 
 ```bash
 # 1. Recent deploy logs
-npx webflow library log
+npx webflow log
 
 # 2. Verbose deploy output
-npx webflow library share --verbose
+npx webflow devlink import --verbose
 
 # 3. Node.js version
 node -v

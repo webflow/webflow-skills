@@ -24,7 +24,7 @@ Guide users through deploying their code component library to Webflow.
 - Just validating before deploy (use pre-deploy-check instead)
 - Setting up local development (use local-dev-setup instead)
 
-**Note:** The CLI command is `webflow library share`. This skill uses "deploy" as the user-facing term.
+**Note:** The CLI command is `webflow devlink import`. This skill uses "deploy" as the user-facing term.
 
 ## Instructions
 
@@ -37,7 +37,7 @@ Guide users through deploying their code component library to Webflow.
 
 2. **Check authentication status**:
    - Look for existing .env with API token
-   - Verify WEBFLOW_WORKSPACE_API_TOKEN if set
+   - Verify WEBFLOW_API_TOKEN if set
    - Prepare for authentication if needed
 
 3. **Confirm deployment target**:
@@ -54,7 +54,7 @@ Guide users through deploying their code component library to Webflow.
 ### Phase 3: Deployment
 
 5. **Execute deployment**:
-   - Run `npx webflow library share`
+   - Run `npx webflow devlink import`
    - Monitor for errors
    - Capture output
 
@@ -103,10 +103,10 @@ Step 4: Verification
 
 ```bash
 # Set environment variable
-export WEBFLOW_WORKSPACE_API_TOKEN=your-token-here
+export WEBFLOW_API_TOKEN=your-token-here
 
 # Deploy without prompts
-npx webflow library share --no-input
+npx webflow devlink import --no-input
 ```
 
 ## Examples
@@ -143,7 +143,7 @@ All checks passed! Ready to deploy.
 
 Run the deploy command:
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 This will:
@@ -162,13 +162,13 @@ This will:
 
 2. Run with token:
 ```bash
-npx webflow library share --api-token YOUR_TOKEN_HERE
+npx webflow devlink import --api-token YOUR_TOKEN_HERE
 ```
 
 Or set environment variable:
 ```bash
-export WEBFLOW_WORKSPACE_API_TOKEN=YOUR_TOKEN_HERE
-npx webflow library share
+export WEBFLOW_API_TOKEN=YOUR_TOKEN_HERE
+npx webflow devlink import
 ```
 
 ---
@@ -178,7 +178,7 @@ npx webflow library share
 Ready to deploy? Run:
 
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 Expected output:
@@ -220,7 +220,7 @@ After deployment:
 **To update components later:**
 ```bash
 # Make your changes, then re-deploy
-npx webflow library share
+npx webflow devlink import
 ```
 
 **Important notes:**
@@ -233,7 +233,7 @@ npx webflow library share
 💡 **Tips:**
 - Add .env to .gitignore to protect your token
 - Use `--verbose` flag for debugging issues
-- Run `npx webflow library log` to see recent deploy logs
+- Run `npx webflow log` to see recent deploy logs
 ```
 
 ---
@@ -268,7 +268,7 @@ You'll need a Workspace API token to deploy:
 5. **Save Token**
    Add to your .env file:
    ```
-   WEBFLOW_WORKSPACE_API_TOKEN=your-token-here
+   WEBFLOW_API_TOKEN=your-token-here
    ```
 
    ⚠️ Add .env to .gitignore:
@@ -282,7 +282,7 @@ You'll need a Workspace API token to deploy:
 
 Now run:
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 The CLI will:
@@ -308,7 +308,7 @@ After successful deploy:
 Future deployments are simpler:
 ```bash
 # Just run this after making changes
-npx webflow library share
+npx webflow devlink import
 ```
 ```
 
@@ -352,8 +352,8 @@ jobs:
 
       - name: Deploy to Webflow
         env:
-          WEBFLOW_WORKSPACE_API_TOKEN: ${{ secrets.WEBFLOW_WORKSPACE_API_TOKEN }}
-        run: npx webflow library share --no-input
+          WEBFLOW_API_TOKEN: ${{ secrets.WEBFLOW_API_TOKEN }}
+        run: npx webflow devlink import --no-input
 ```
 
 ---
@@ -362,7 +362,7 @@ jobs:
 
 1. Go to your repo → Settings → Secrets and variables → Actions
 2. Click "New repository secret"
-3. Name: `WEBFLOW_WORKSPACE_API_TOKEN`
+3. Name: `WEBFLOW_API_TOKEN`
 4. Value: Your workspace API token
 5. Click "Add secret"
 
@@ -371,11 +371,11 @@ jobs:
 ## Key Flags for CI/CD
 
 ```bash
-npx webflow library share --no-input
+npx webflow devlink import --no-input
 ```
 
 - `--no-input`: Disables interactive prompts
-- Uses `WEBFLOW_WORKSPACE_API_TOKEN` env var automatically
+- Uses `WEBFLOW_API_TOKEN` env var automatically
 
 ---
 
@@ -399,9 +399,9 @@ After deployment, verify success with these checks:
 
 | Check | How to Verify |
 |-------|---------------|
-| Deploy completed | `npx webflow library share` exited without errors |
+| Deploy completed | `npx webflow devlink import` exited without errors |
 | Components visible | Open Designer Add panel → find your library |
-| Import logs clean | `npx webflow library log` shows successful import |
+| Import logs clean | `npx webflow log` shows successful import |
 | Bundle size OK | Output shows bundle under 50MB |
 | Props work | Drag component onto canvas, verify props in right panel |
 
@@ -409,14 +409,14 @@ After deployment, verify success with these checks:
 
 ### Terminology
 
-The CLI command is `webflow library share`. This skill uses "deploy" as the user-facing term for consistency with common developer vocabulary. See the [CLI reference](../../references/CODE_COMPONENTS_REFERENCE.md) (Section 12) for full command documentation.
+The CLI command is `webflow devlink import`. This skill uses "deploy" as the user-facing term for consistency with common developer vocabulary. See the [CLI reference](../../references/CODE_COMPONENTS_REFERENCE.md) (Section 12) for full command documentation.
 
 ### Authentication Methods
 
 | Method | Use Case | Command |
 |--------|----------|---------|
-| Interactive | First time, local dev | `npx webflow library share` |
-| Environment variable | CI/CD, automation | Set `WEBFLOW_WORKSPACE_API_TOKEN` |
+| Interactive | First time, local dev | `npx webflow devlink import` |
+| Environment variable | CI/CD, automation | Set `WEBFLOW_API_TOKEN` |
 | CLI flag | One-off with different token | `--api-token TOKEN` |
 
 ### Pre-Deploy Checklist
@@ -441,19 +441,19 @@ Before every deployment:
 
 ### CLI Flags Reference
 
-All flags for `npx webflow library share`:
+All flags for `npx webflow devlink import`:
 
 | Flag | Description | Default |
 |------|-------------|---------|
 | `--manifest` | Path to `webflow.json` file | Scans current directory |
-| `--api-token` | Workspace API token | Uses `WEBFLOW_WORKSPACE_API_TOKEN` from `.env` |
+| `--api-token` | Workspace API token | Uses `WEBFLOW_API_TOKEN` from `.env` |
 | `--no-input` | Skip interactive prompts (for CI/CD) | No |
 | `--verbose` | Display more debugging information | No |
 | `--dev` | Bundle in development mode (no minification) | No |
 
 ### Rollback & Versioning
 
-- Each `library share` replaces the **entire** library — there are no partial updates
+- Each `devlink import` replaces the **entire** library — there are no partial updates
 - There is **no built-in rollback** — use git to revert changes and re-deploy
 - **Never rename `.webflow.tsx` files** — renaming creates a new component and removes the old one, breaking all existing instances in projects
 
@@ -461,13 +461,13 @@ All flags for `npx webflow library share`:
 
 ```bash
 # Check recent deploy logs
-npx webflow library log
+npx webflow log
 
 # Verbose deploy output (detailed errors)
-npx webflow library share --verbose
+npx webflow devlink import --verbose
 
 # Local bundle verification (catches build errors before deploying)
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 
 ### CI/CD Deployment
@@ -477,8 +477,8 @@ The GitHub Actions example above applies to any CI system. The key elements are:
 ```bash
 # Generic CI pattern:
 npm ci                                        # Install dependencies
-npx webflow library share --no-input          # Deploy without prompts
-# Requires WEBFLOW_WORKSPACE_API_TOKEN env var
+npx webflow devlink import --no-input          # Deploy without prompts
+# Requires WEBFLOW_API_TOKEN env var
 ```
 
 ### Post-Deploy Verification

@@ -245,7 +245,7 @@ dist/           # Build output
 
 **Verify everything works:**
 ```bash
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 
 Expected output:
@@ -269,13 +269,13 @@ Then create Card.tsx, Card.webflow.tsx, and Card.module.css
 
 ### Deploy to Webflow
 ```bash
-npx webflow library share
+npx webflow devlink import
 ```
 
 ### Development Workflow
 1. Make changes to components
-2. Test build: `npx webflow library bundle --public-path http://localhost:4000/`
-3. Deploy: `npx webflow library share`
+2. Test build: `npx webflow devlink bundle --public-path http://localhost:4000/`
+3. Deploy: `npx webflow devlink import`
 
 ---
 
@@ -412,7 +412,7 @@ Add:
 ## Step 7: Test
 
 ```bash
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 
 ---
@@ -565,7 +565,7 @@ export default declareComponent(Card, {
 ## Step 7: Test
 
 ```bash
-npx webflow library bundle --public-path http://localhost:4000/
+npx webflow devlink bundle --public-path http://localhost:4000/
 ```
 
 ---
