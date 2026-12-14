@@ -180,7 +180,8 @@ When working with Webflow skills, these MCP tools are available:
 
 - `data_pages_tool` - Consolidated tool for page operations with actions:
   - `list_pages` - List all pages in site
-  - `get_page_metadata` - Get page SEO settings
+  - `list_pages_metadata` - List SEO and Open Graph metadata for many pages (up to 100 per call)
+  - `get_page_metadata` - Get one page's SEO settings
   - `update_page_settings` - Update page metadata, SEO, slug
   - `get_page_content` - Get page content structure
   - `update_static_content` - Update page content (requires Designer)
